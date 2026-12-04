@@ -47,7 +47,7 @@ function updateUIAuthState() {
     if (loginSection && profileSection) {
         if (isAuthenticated()) {
             loginSection.style.display = 'none';
-            profileSection.style.display = 'flex';
+            profileSection.style.display = 'block';
         } else {
             loginSection.style.display = 'flex';
             profileSection.style.display = 'none';
