@@ -121,7 +121,8 @@ function drawXPByProjectGraph(transactions) {
     
     container.innerHTML = '<h3>Top Projects by Points</h3>';
     
-    const width = container.clientWidth - 40;
+    // Keep labels and bars legible on small screens; the chart container scrolls horizontally.
+    const width = Math.max(620, container.clientWidth - 16);
     const height = 350;
     const padding = { top: 40, right: 30, bottom: 100, left: 60 };
 
@@ -161,8 +162,8 @@ function drawXPByProjectGraph(transactions) {
     
     // Calculate scales
     const maxXP = Math.max(...projectData.map(d => d.xp));
-    const barWidth = Math.min(60, (width - padding.left - padding.right) / projectData.length - 10);
     const gap = 10;
+    const barWidth = Math.max(20, Math.min(60, (width - padding.left - padding.right - gap * (projectData.length - 1)) / projectData.length));
     const yScale = (height - padding.top - padding.bottom) / maxXP;
 
     // Format XP value consistently with better rounding
