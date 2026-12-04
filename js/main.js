@@ -45,12 +45,12 @@ function updateUIAuthState() {
     const profileSection = document.getElementById('profile-section');
     
     if (loginSection && profileSection) {
-        // Keep the HTML hidden attribute and CSS display state in sync.
-        // Otherwise the profile stays hidden even when a valid session exists.
-        const authenticated = isAuthenticated();
-        loginSection.hidden = authenticated;
-        profileSection.hidden = !authenticated;
-        loginSection.style.display = authenticated ? 'none' : 'flex';
-        profileSection.style.display = authenticated ? 'block' : 'none';
+        if (isAuthenticated()) {
+            loginSection.style.display = 'none';
+            profileSection.style.display = 'flex';
+        } else {
+            loginSection.style.display = 'flex';
+            profileSection.style.display = 'none';
+        }
     }
 }
